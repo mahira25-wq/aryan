@@ -1,0 +1,52 @@
+let startDate = new Date("2023-04-01");
+setInterval(() => {
+  let now = new Date();
+  let diff = now - startDate;               // milliseconds elapsed
+  let days = Math.floor(diff/1000/60/60/24);
+  let seconds = Math.floor((diff/1000) % 60);
+  document.getElementById("timer").textContent =
+    `${days} days, ${seconds} sec`;
+}, 1000);
+<div id="carousel">
+  <div class="slide active">
+    <img src="pic1.jpg">
+    <p>“First dinner together”</p>
+  </div>
+  <div class="slide">
+    <img src="pic2.jpg">
+    <p>“Hiking adventure”</p>
+  </div>
+  <!-- more slides -->
+</div>
+let slides = document.querySelectorAll('.slide'), index = 0;
+setInterval(() => {
+  slides[index].classList.remove('active');
+  index = (index + 1) % slides.length;
+  slides[index].classList.add('active');
+}, 5000);
+<div id="envelope" class="close">
+  <div class="top"></div>
+  <div class="left"></div>
+  <div class="bottom"></div>
+  <div class="right"></div>
+  <div class="letter"><p>Dear [Name], ...</p></div>
+</div>
+#envelope { position: relative; width:200px; height:120px; }
+#envelope .top { /* top flap styling */ }
+#envelope.open .top { transform: rotateX(-180deg); }
+#envelope.open .letter { transform: translateY(-100%); }
+$('#envelope').click(function(){
+  $(this).removeClass('close').addClass('open');
+});
+<iframe width="560" height="315"
+    src="https://www.youtube.com/embed/YOUR_VIDEO_ID" frameborder="0"
+    allow="autoplay; encrypted-media" allowfullscreen>
+</iframe>
+<button id="playBtn">Watch the Surprise</button>
+<iframe id="videoFrame" src="…" style="display:none;"></iframe>
+<script>
+  document.getElementById('playBtn').onclick = () => {
+    document.getElementById('playBtn').style.display = 'none';
+    document.getElementById('videoFrame').style.display = 'block';
+  };
+</script>
